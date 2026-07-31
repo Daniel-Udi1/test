@@ -1,32 +1,38 @@
-const users = [
-  { name: "Alice", age: 15 },
-  { name: "peter", age: 25 },
-  { name: "musa", age: 67 },
-  { name: "Davido", age: 18 },
-  { name: "Eva", age: 12 },
-  { name: "vic", age: 60 }
-];
 
-function groupUsersByAge(users) {
-  return users.reduce(
-    (groups, user) => {
-      if (user.age < 18) {
-        groups.minors.push(user);
-      } else if (user.age < 60) {
-        groups.adults.push(user);
-      } else {
-        groups.seniors.push(user);
-      }
-      return groups;
-    },
-    {
-      minors: [],
-      adults: [],
-      seniors: []
+
+
+
+
+// ///////////////////////////
+
+class BankAccount {
+  constructor() {
+    this.balance = 0;
+  }
+
+    deposit(amount) {   
+        if (amount > 0) {
+            this.balance += amount;
+        }
     }
-  );
+
+    withdraw(amount) {
+        if (amount > 0 && amount <= this.balance) {
+            this.balance -= amount;
+        }
+    }
+
+    getBalance() {
+        return this.balance;
+    }
 }
 
-const groupedUsers = groupUsersByAge(users);
-
-console.log(groupedUsers);
+const account = new BankAccount();
+account.deposit(500);
+console.log(account.getBalance());
+account.withdraw(250);
+console.log(account.getBalance());
+account.withdraw(100);
+console.log(account.getBalance());
+account.deposit(-50);
+console.log(account.getBalance());
